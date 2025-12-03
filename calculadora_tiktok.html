@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora TikTok Shop</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 480px;
+      margin: auto;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #4f46e5;
+      color: white;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+
+    .resultado {
+      background: #f1fdf3;
+      border-left: 4px solid #16a34a;
+      padding: 12px;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Calculadora TikTok Shop</h1>
+
+  <label>Quanto você quer receber líquido (R$)?</label>
+  <input id="receber" type="number" placeholder="Ex: 99">
+
+  <label>Você emite nota?</label>
+  <select id="emiteNota" onchange="mostrarNota()">
+    <option value="nao">Não</option>
+    <option value="sim">Sim</option>
+  </select>
+
+  <div id="blocoCustoNota" style="display:none;">
+    <label>Você tem custo adicional pela nota?</label>
+    <select id="temCusto" onchange="mostrarValorNota()">
+      <option value="nao">Não</option>
+      <option value="sim">Sim</option>
+    </select>
+
+    <div id="valorNotaBloco" style="display:none;">
+      <label>Qual o valor da nota (R$)?</label>
+      <input id="valorNota" type="number" placeholder="Ex: 2.50">
+    </div>
+  </div>
+
+  <label>O produto custa menos de R$ 79,00?</label>
+  <select id="abaixo79">
+    <option value="nao">Não</option>
+    <option value="sim">Sim</option>
+  </select>
+
+  <button onclick="calcular()">Calcular</button>
+
+  <div id="resultado" class="resultado" style="display:none;"></div>
+</div>
+
+<script>
+function mostrarNota() {
+  const emiteNota = document.getElementById("emiteNota").value;
+  document.getElementById("blocoCustoNota").style.display = emiteNota === "sim" ? "block" : "none";
+}
+
+function mostrarValorNota() {
+  const temCusto = document.getElementById("temCusto").value;
+  document.getElementById("valorNotaBloco").style.display = temCusto === "sim" ? "block" : "none";
+}
+
+function calcular() {
+  const receber = parseFloat(document.getElementById("receber").value);
+  const emiteNota = document.getElementById("emiteNota").value;
+  const temCusto = document.getElementById("temCusto").value;
+  const abaixo79 = document.getElementById("abaixo79").value;
+
+  if (isNaN(receber) || receber <= 0) {
+    alert("Insira um valor válido para receber.");
+    return;
+  }
+
+  let custoNota = 0;
+  if (emiteNota === "sim" && temCusto === "sim") {
+    const valorNota = parseFloat(document.getElementById("valorNota").value);
+    if (!isNaN(valorNota)) custoNota = valorNota;
+  }
+
+  let taxaFixa = abaixo79 === "sim" ? 2.00 : 0;
+
+  const preco = (receber + custoNota + taxaFixa) / 0.94;
+
+  const resultadoDiv = document.getElementById("resultado");
+  resultadoDiv.style.display = "block";
+  resultadoDiv.innerHTML = `Valor que você deve colocar no TikTok: R$ ${preco.toFixed(2)}`;
+}
+</script>
+
+</body>
+</html>
